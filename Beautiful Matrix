@@ -1,0 +1,22 @@
+#include<bits/stdc++.h>
+using namespace std;
+int abs_(int x){
+if(x<0) return -x;
+return x;
+}
+int main(){
+int t,i,j,x,y;
+  int arr[5][5];
+  for(i=0;i<5;i++){
+    for(j=0;j<5;j++){
+        cin>>arr[i][j];
+        if(arr[i][j]==1) {
+        x=abs_(2-i);
+        y=abs_(2-j);
+    }
+  }
+
+    }
+    cout<<x+y<<"\n";
+return 0;
+}
