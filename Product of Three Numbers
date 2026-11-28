@@ -1,0 +1,47 @@
+#include<bits/stdc++.h>
+using namespace std;
+int prime(int x){
+int count=0,j=0;
+if(x<=3) return 0;
+else{
+if(x%2==0||x%3==0&&x>3){
+        count++;}
+else{
+for(int i=2;i*i<=x;i++){
+    if(x%i==0) {
+    count++;
+    break;
+    }
+}}
+if(count==0) return 0;
+else return 1;}
+}
+int main(){
+int n;
+cin>>n;
+while(n--){
+  int x[3]={0},k=0;
+  long long i,a;
+  cin>>a;
+  if(prime(a)==0){
+        cout<<"NO\n";
+  continue;
+  }
+  else{
+    for(i=2;i*i<=a;i++){
+        if(a%i==0){
+                x[k]=i;
+                a=a/i;
+                k++;
+                if(k==2){
+                x[2]=a;
+                break;
+                }
+        }
+    }
+  }
+  if(x[0]!=x[1]&&x[1]!=x[2]&&x[0]!=x[2]) cout<<"YES\n"<<x[0]<<" "<<x[1]<<" "<<x[2]<<"\n";
+  else cout<<"NO\n";
+}
+return 0;
+}
